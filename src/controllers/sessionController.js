@@ -12,10 +12,12 @@ class SessionController {
     try {
       const status = whatsappService.getStatus();
       const sessionInfo = sessionManager.getSessionInfo();
+      const cacheStats = whatsappService.getMessageStoreStats();
 
       return ResponseHelper.success(res, {
         ...status,
         session: sessionInfo,
+        cache: cacheStats,
       }, 'Session status retrieved');
     } catch (error) {
       next(error);

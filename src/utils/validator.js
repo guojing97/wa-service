@@ -6,8 +6,9 @@ const { body, validationResult } = require('express-validator');
  * Output: 628123456789@s.whatsapp.net
  */
 function formatPhoneNumber(phone) {
-  // Remove all non-numeric characters
-  let cleaned = phone.replace(/\D/g, '');
+  if (!phone) return '';
+  // Ensure string and remove all non-numeric characters
+  let cleaned = String(phone).trim().replace(/\D/g, '');
 
   // Convert leading 0 to 62 (Indonesia)
   if (cleaned.startsWith('0')) {

@@ -7,6 +7,7 @@ REST API untuk WhatsApp menggunakan Express.js dan Baileys dengan arsitektur MVC
 - 📤 Kirim pesan teks, gambar, dan dokumen
 - 🔐 API Key authentication
 - 🔄 Auto-reconnect dengan exponential backoff
+- 🛡️ E2EE Message Store & Retry Cache (mengatasi issue "Waiting for this message")
 - 📋 Session management (QR code via API)
 - 📝 Log rotation otomatis (hapus log > 30 hari)
 - 📱 Notifikasi Telegram saat session expired

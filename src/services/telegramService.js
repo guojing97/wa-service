@@ -39,11 +39,17 @@ class TelegramService {
     ].join('\n');
 
     try {
-      const response = await axios.post(`${this.baseUrl}/sendMessage`, {
-        chat_id: this.chatId,
-        text: formattedMessage,
-        parse_mode: 'Markdown',
-      });
+      const response = await axios.post(
+        `${this.baseUrl}/sendMessage`,
+        {
+          chat_id: this.chatId,
+          text: formattedMessage,
+          parse_mode: 'Markdown',
+        },
+        {
+          timeout: 10000, // 10s timeout to prevent hanging connections
+        }
+      );
 
       logger.info('Telegram notification sent', { type, success: true });
       return response.data;

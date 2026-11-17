@@ -11,7 +11,12 @@
     "prod:restart": "pm2 restart wa-service",
     "prod:logs": "pm2 logs wa-service"
   },
-  "keywords": ["whatsapp", "api", "baileys", "express"],
+  "keywords": [
+    "whatsapp",
+    "api",
+    "baileys",
+    "express"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -24,6 +29,7 @@
     "express-rate-limit": "^7.5.0",
     "express-validator": "^7.2.1",
     "helmet": "^8.0.0",
+    "node-cache": "^5.1.2",
     "pino": "^9.6.0",
     "qrcode": "^1.5.4",
     "qrcode-terminal": "^0.12.0",

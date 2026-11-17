@@ -15,6 +15,7 @@ const logger = require('../config/logger');
 const { Session, SESSION_STATUS } = require('../models/session');
 const sessionManager = require('./sessionManager');
 const telegramService = require('./telegramService');
+const messageStore = require('./messageStore');
 
 class WhatsAppService {
   constructor() {
@@ -60,6 +61,8 @@ class WhatsAppService {
           creds: state.creds,
           keys: makeCacheableSignalKeyStore(state.keys, pino({ level: 'silent' })),
         },
+        msgRetryCounterCache: messageStore.msgRetryCounterCache,
+        getMessage: async (key) => messageStore.getMessage(key),
         logger: pino({ level: 'silent' }),
         browser: Browsers.ubuntu('Chrome'),
         syncFullHistory: false,
@@ -94,9 +97,15 @@ class WhatsAppService {
     // Credentials update handler — CRITICAL: must always save
     this.socket.ev.on('creds.update', saveCreds);
 
-    // Messages upsert handler (for future webhook support)
+    // Messages upsert handler (caching for E2EE & future webhook support)
     this.socket.ev.on('messages.upsert', (msg) => {
-      if (msg.type === 'notify') {
+      if (msg.type === 'notify' && Array.isArray(msg.messages)) {
+        for (const m of msg.messages) {
+          if (m?.key && m?.message) {
+            messageStore.saveMessage(m.key, m.message);
+          }
+        }
+
         logger.debug('New message received', {
           from: msg.messages[0]?.key?.remoteJid,
           type: msg.messages[0]?.message
@@ -299,6 +308,9 @@ class WhatsAppService {
 
     try {
       const result = await this.socket.sendMessage(jid, { text });
+      if (result?.key && result?.message) {
+        messageStore.saveMessage(result.key, result.message);
+      }
       logger.info('Text message sent', { to: jid });
       return result;
     } catch (error) {
@@ -322,6 +334,9 @@ class WhatsAppService {
         image: imagePayload,
         caption,
       });
+      if (result?.key && result?.message) {
+        messageStore.saveMessage(result.key, result.message);
+      }
       logger.info('Image message sent', { to: jid });
       return result;
     } catch (error) {
@@ -346,6 +361,9 @@ class WhatsAppService {
         mimetype,
         fileName: filename,
       });
+      if (result?.key && result?.message) {
+        messageStore.saveMessage(result.key, result.message);
+      }
       logger.info('Document message sent', { to: jid, filename });
       return result;
     } catch (error) {
@@ -443,6 +461,13 @@ class WhatsAppService {
     // Brief delay before reconnecting
     await new Promise((resolve) => setTimeout(resolve, 2000));
     return this.startSession();
+  }
+
+  /**
+   * Get MessageStore cache stats
+   */
+  getMessageStoreStats() {
+    return messageStore.getStats();
   }
 }
 
