@@ -1,7 +1,7 @@
-const axios = require('axios');
-const os = require('os');
-const config = require('../config/env');
-const logger = require('../config/logger');
+import axios from 'axios';
+import os from 'os';
+import config from '../config/env.js';
+import logger from '../config/logger.js';
 
 class TelegramService {
   constructor() {
@@ -106,4 +106,4 @@ class TelegramService {
   }
 }
 
-module.exports = new TelegramService();
+export default new TelegramService();

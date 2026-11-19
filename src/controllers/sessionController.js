@@ -1,7 +1,7 @@
-const whatsappService = require('../services/whatsappService');
-const sessionManager = require('../services/sessionManager');
-const ResponseHelper = require('../utils/responseHelper');
-const logger = require('../config/logger');
+import whatsappService from '../services/whatsappService.js';
+import sessionManager from '../services/sessionManager.js';
+import ResponseHelper from '../utils/responseHelper.js';
+import logger from '../config/logger.js';
 
 class SessionController {
   /**
@@ -101,4 +101,4 @@ class SessionController {
   }
 }
 
-module.exports = new SessionController();
+export default new SessionController();

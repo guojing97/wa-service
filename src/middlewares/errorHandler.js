@@ -1,10 +1,10 @@
-const logger = require('../config/logger');
-const config = require('../config/env');
+import logger from '../config/logger.js';
+import config from '../config/env.js';
 
 /**
  * Global error handler middleware
  */
-function errorHandler(err, req, res, _next) {
+export function errorHandler(err, req, res, _next) {
   const statusCode = err.statusCode || 500;
   const message = err.message || 'Internal Server Error';
 
@@ -28,11 +28,11 @@ function errorHandler(err, req, res, _next) {
 /**
  * 404 Not Found handler
  */
-function notFoundHandler(req, res) {
+export function notFoundHandler(req, res) {
   res.status(404).json({
     success: false,
     message: `Route ${req.method} ${req.originalUrl} not found`,
   });
 }
 
-module.exports = { errorHandler, notFoundHandler };
+export default { errorHandler, notFoundHandler };

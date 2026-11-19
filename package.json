@@ -1,12 +1,13 @@
 {
   "name": "wa-service",
   "version": "1.0.0",
+  "type": "module",
   "description": "WhatsApp API Service using Express.js and Baileys",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "prod": "pm2 start ecosystem.config.js --env production",
+    "prod": "pm2 start ecosystem.config.cjs --env production",
     "prod:stop": "pm2 stop wa-service",
     "prod:restart": "pm2 restart wa-service",
     "prod:logs": "pm2 logs wa-service"
@@ -21,7 +22,7 @@
   "license": "ISC",
   "dependencies": {
     "@hapi/boom": "^10.0.1",
-    "@whiskeysockets/baileys": "^6.7.16",
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
     "axios": "^1.7.9",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

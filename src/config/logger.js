@@ -1,7 +1,7 @@
-const winston = require('winston');
-require('winston-daily-rotate-file');
-const path = require('path');
-const config = require('./env');
+import winston from 'winston';
+import 'winston-daily-rotate-file';
+import path from 'path';
+import config from './env.js';
 
 const logDir = path.resolve(process.cwd(), 'logs');
 
@@ -43,15 +43,6 @@ const errorRotateTransport = new winston.transports.DailyRotateFile({
   format: fileFormat,
 });
 
-// Log rotation event
-combinedRotateTransport.on('rotate', (oldFilename, newFilename) => {
-  logger.info('Log file rotated', { oldFilename, newFilename });
-});
-
-errorRotateTransport.on('rotate', (oldFilename, newFilename) => {
-  logger.info('Error log file rotated', { oldFilename, newFilename });
-});
-
 // Build transports array
 const transports = [combinedRotateTransport, errorRotateTransport];
 
@@ -73,4 +64,13 @@ const logger = winston.createLogger({
   exitOnError: false,
 });
 
-module.exports = logger;
+// Log rotation events
+combinedRotateTransport.on('rotate', (oldFilename, newFilename) => {
+  logger.info('Log file rotated', { oldFilename, newFilename });
+});
+
+errorRotateTransport.on('rotate', (oldFilename, newFilename) => {
+  logger.info('Error log file rotated', { oldFilename, newFilename });
+});
+
+export default logger;

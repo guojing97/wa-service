@@ -1,5 +1,5 @@
-const assert = require('assert');
-const messageStore = require('../src/services/messageStore');
+import assert from 'assert';
+import messageStore from '../src/services/messageStore.js';
 
 async function testMessageStore() {
   console.log('🧪 Testing MessageStore...');

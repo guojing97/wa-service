@@ -1,7 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const config = require('../config/env');
-const logger = require('../config/logger');
+import fs from 'fs';
+import path from 'path';
+import config from '../config/env.js';
+import logger from '../config/logger.js';
 
 class SessionManager {
   constructor() {
@@ -104,4 +104,4 @@ class SessionManager {
   }
 }
 
-module.exports = new SessionManager();
+export default new SessionManager();

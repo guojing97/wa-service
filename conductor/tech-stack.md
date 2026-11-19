@@ -1,12 +1,14 @@
 # Tech Stack & Architectural Decisions: WA Service
 
 ## 1. Core Runtime & Frameworks
-- **Runtime:** Node.js (>= 18 LTS recommended)
+- **Runtime:** Node.js (>= 20 LTS recommended)
+- **Module System:** ECMAScript Modules (ESM, `"type": "module"`)
 - **Web Framework:** Express.js `^4.21.2`
   - Minimalist, flexible web framework for building REST APIs.
   - Configured with `trust proxy: 1` to correctly handle reverse proxies (Nginx/Cloudflare).
-- **WhatsApp Engine:** `@whiskeysockets/baileys` `^6.7.16`
+- **WhatsApp Engine:** `@whiskeysockets/baileys` `^7.0.0-rc14`
   - Low-level TypeScript/JavaScript implementation of the WhatsApp Web Multi-Device protocol.
+  - Native ESM support, LID (Linked Identity) Signal Protocol support, and slimmer protobufs.
   - Direct WebSocket communication with WhatsApp servers without requiring a headless browser (Puppeteer/Chromium), resulting in significantly lower memory and CPU footprint.
 
 ---
@@ -15,7 +17,7 @@
 
 | Kategori | Paket | Versi | Alasan Pemilihan & Fungsi |
 |---|---|---|---|
-| **Core Protocol** | `@whiskeysockets/baileys` | `^6.7.16` | Engine komunikasi WhatsApp multi-device via WebSocket. |
+| **Core Protocol** | `@whiskeysockets/baileys` | `^7.0.0-rc14` | Engine komunikasi WhatsApp multi-device via WebSocket (ESM native, LID support). |
 | **Error Handling** | `@hapi/boom` | `^10.0.1` | Standarisasi HTTP-friendly error response object. |
 | **HTTP Client** | `axios` | `^1.7.9` | Request keluar ke Telegram Bot API dan fetch media URL. |
 | **Security** | `helmet` | `^8.0.0` | Pengamanan header HTTP standar (CSP disesuaikan untuk dashboard). |
@@ -70,7 +72,7 @@ Client Request
 wa-service/
 ├── .env                     # Variabel lingkungan aktif (lokal/produksi)
 ├── .env.example             # Template variabel lingkungan
-├── ecosystem.config.js      # Konfigurasi process manager PM2
+├── ecosystem.config.cjs     # Konfigurasi process manager PM2 (CommonJS wrapper for ESM)
 ├── nodemon.json             # Konfigurasi reload development
 ├── package.json             # Manifest dependensi & scripts
 ├── package-lock.json        # Lockfile dependensi

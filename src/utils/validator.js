@@ -1,11 +1,11 @@
-const { body, validationResult } = require('express-validator');
+import { body, validationResult } from 'express-validator';
 
 /**
  * Format phone number to WhatsApp JID format
  * Input: 08123456789, 628123456789, +628123456789
  * Output: 628123456789@s.whatsapp.net
  */
-function formatPhoneNumber(phone) {
+export function formatPhoneNumber(phone) {
   if (!phone) return '';
   // Ensure string and remove all non-numeric characters
   let cleaned = String(phone).trim().replace(/\D/g, '');
@@ -26,7 +26,7 @@ function formatPhoneNumber(phone) {
 /**
  * Validate phone number format
  */
-function isValidPhone(phone) {
+export function isValidPhone(phone) {
   if (!phone || (typeof phone !== 'string' && typeof phone !== 'number')) {
     return false;
   }
@@ -38,7 +38,7 @@ function isValidPhone(phone) {
 /**
  * Handle validation errors from express-validator
  */
-function handleValidation(req, res, next) {
+export function handleValidation(req, res, next) {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(422).json({
@@ -54,7 +54,7 @@ function handleValidation(req, res, next) {
 }
 
 // Validation rules for checking number existence
-const checkNumberRules = [
+export const checkNumberRules = [
   body('phone')
     .notEmpty()
     .withMessage('Phone number is required')
@@ -67,7 +67,7 @@ const checkNumberRules = [
 ];
 
 // Validation rules for sending text message
-const sendTextRules = [
+export const sendTextRules = [
   body('phone')
     .notEmpty()
     .withMessage('Phone number is required')
@@ -81,7 +81,7 @@ const sendTextRules = [
 ];
 
 // Validation rules for sending image
-const sendImageRules = [
+export const sendImageRules = [
   body('phone')
     .notEmpty()
     .withMessage('Phone number is required')
@@ -96,7 +96,7 @@ const sendImageRules = [
 ];
 
 // Validation rules for sending document
-const sendDocumentRules = [
+export const sendDocumentRules = [
   body('phone')
     .notEmpty()
     .withMessage('Phone number is required')
@@ -111,7 +111,7 @@ const sendDocumentRules = [
   body('mimetype').optional().isString().withMessage('Mimetype must be a string'),
 ];
 
-module.exports = {
+export default {
   formatPhoneNumber,
   isValidPhone,
   handleValidation,

@@ -6,6 +6,7 @@ node_modules/
 
 # WhatsApp Sessions
 sessions/
+sessions_backup*/
 
 # Logs
 logs/

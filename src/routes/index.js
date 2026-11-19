@@ -1,9 +1,10 @@
-const express = require('express');
+import express from 'express';
+import authMiddleware from '../middlewares/authMiddleware.js';
+import { rateLimiter } from '../middlewares/rateLimiter.js';
+import sessionRoutes from './sessionRoutes.js';
+import messageRoutes from './messageRoutes.js';
+
 const router = express.Router();
-const authMiddleware = require('../middlewares/authMiddleware');
-const { rateLimiter } = require('../middlewares/rateLimiter');
-const sessionRoutes = require('./sessionRoutes');
-const messageRoutes = require('./messageRoutes');
 
 // Apply global rate limiter
 router.use(rateLimiter);
@@ -15,4 +16,4 @@ router.use(authMiddleware);
 router.use('/session', sessionRoutes);
 router.use('/message', messageRoutes);
 
-module.exports = router;
+export default router;

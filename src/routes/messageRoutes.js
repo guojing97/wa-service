@@ -1,14 +1,15 @@
-const express = require('express');
-const router = express.Router();
-const messageController = require('../controllers/messageController');
-const { messageLimiter } = require('../middlewares/rateLimiter');
-const {
+import express from 'express';
+import messageController from '../controllers/messageController.js';
+import { messageLimiter } from '../middlewares/rateLimiter.js';
+import {
   checkNumberRules,
   sendTextRules,
   sendImageRules,
   sendDocumentRules,
   handleValidation,
-} = require('../utils/validator');
+} from '../utils/validator.js';
+
+const router = express.Router();
 
 // Apply message rate limiter to all message routes
 router.use(messageLimiter);
@@ -45,4 +46,4 @@ router.post(
   (req, res, next) => messageController.sendDocument(req, res, next)
 );
 
-module.exports = router;
+export default router;

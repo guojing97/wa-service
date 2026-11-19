@@ -1,21 +1,20 @@
-const {
-  default: makeWASocket,
+import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
   fetchLatestBaileysVersion,
   makeCacheableSignalKeyStore,
   Browsers,
-} = require('@whiskeysockets/baileys');
-const { Boom } = require('@hapi/boom');
-const pino = require('pino');
-const QRCode = require('qrcode');
-const qrcodeTerminal = require('qrcode-terminal');
-const config = require('../config/env');
-const logger = require('../config/logger');
-const { Session, SESSION_STATUS } = require('../models/session');
-const sessionManager = require('./sessionManager');
-const telegramService = require('./telegramService');
-const messageStore = require('./messageStore');
+} from '@whiskeysockets/baileys';
+import { Boom } from '@hapi/boom';
+import pino from 'pino';
+import QRCode from 'qrcode';
+import qrcodeTerminal from 'qrcode-terminal';
+import config from '../config/env.js';
+import logger from '../config/logger.js';
+import { Session, SESSION_STATUS } from '../models/session.js';
+import sessionManager from './sessionManager.js';
+import telegramService from './telegramService.js';
+import messageStore from './messageStore.js';
 
 class WhatsAppService {
   constructor() {
@@ -471,4 +470,4 @@ class WhatsAppService {
   }
 }
 
-module.exports = new WhatsAppService();
+export default new WhatsAppService();

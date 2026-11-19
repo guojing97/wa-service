@@ -1,7 +1,7 @@
-const whatsappService = require('../services/whatsappService');
-const ResponseHelper = require('../utils/responseHelper');
-const { formatPhoneNumber } = require('../utils/validator');
-const logger = require('../config/logger');
+import whatsappService from '../services/whatsappService.js';
+import ResponseHelper from '../utils/responseHelper.js';
+import { formatPhoneNumber } from '../utils/validator.js';
+import logger from '../config/logger.js';
 
 class MessageController {
   /**
@@ -159,4 +159,4 @@ class MessageController {
   }
 }
 
-module.exports = new MessageController();
+export default new MessageController();

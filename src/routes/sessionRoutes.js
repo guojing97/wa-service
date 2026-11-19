@@ -1,6 +1,7 @@
-const express = require('express');
+import express from 'express';
+import sessionController from '../controllers/sessionController.js';
+
 const router = express.Router();
-const sessionController = require('../controllers/sessionController');
 
 // GET /api/session/status — Check connection status
 router.get('/status', (req, res, next) => sessionController.getStatus(req, res, next));
@@ -14,4 +15,4 @@ router.post('/logout', (req, res, next) => sessionController.logout(req, res, ne
 // POST /api/session/restart — Restart connection
 router.post('/restart', (req, res, next) => sessionController.restart(req, res, next));
 
-module.exports = router;
+export default router;

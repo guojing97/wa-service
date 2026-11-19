@@ -1,11 +1,11 @@
-const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
-const path = require('path');
-const config = require('./env');
-const logger = require('./logger');
-const routes = require('../routes');
-const { errorHandler, notFoundHandler } = require('../middlewares/errorHandler');
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import path from 'path';
+import config from './env.js';
+import logger from './logger.js';
+import routes from '../routes/index.js';
+import { errorHandler, notFoundHandler } from '../middlewares/errorHandler.js';
 
 function createApp() {
   const app = express();
@@ -78,4 +78,4 @@ function createApp() {
   return app;
 }
 
-module.exports = createApp;
+export default createApp;

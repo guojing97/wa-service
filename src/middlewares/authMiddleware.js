@@ -1,6 +1,6 @@
-const config = require('../config/env');
-const logger = require('../config/logger');
-const ResponseHelper = require('../utils/responseHelper');
+import config from '../config/env.js';
+import logger from '../config/logger.js';
+import ResponseHelper from '../utils/responseHelper.js';
 
 /**
  * API Key authentication middleware
@@ -35,4 +35,4 @@ function authMiddleware(req, res, next) {
   next();
 }
 
-module.exports = authMiddleware;
+export default authMiddleware;

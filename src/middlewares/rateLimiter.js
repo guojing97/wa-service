@@ -1,11 +1,11 @@
-const rateLimit = require('express-rate-limit');
-const ResponseHelper = require('../utils/responseHelper');
+import rateLimit from 'express-rate-limit';
+import ResponseHelper from '../utils/responseHelper.js';
 
 /**
  * Rate limiter middleware
  * Limits requests per IP to prevent abuse
  */
-const rateLimiter = rateLimit({
+export const rateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 1000, 
   standardHeaders: true,
@@ -15,7 +15,7 @@ const rateLimiter = rateLimit({
   },
 });
 
-const messageLimiter = rateLimit({
+export const messageLimiter = rateLimit({
   windowMs: 60 * 1000, 
   max: 100, 
   standardHeaders: true,
@@ -25,4 +25,4 @@ const messageLimiter = rateLimit({
   },
 });
 
-module.exports = { rateLimiter, messageLimiter };
+export default { rateLimiter, messageLimiter };

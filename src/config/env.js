@@ -1,5 +1,5 @@
-const dotenv = require('dotenv');
-const path = require('path');
+import dotenv from 'dotenv';
+import path from 'path';
 
 // Load .env file
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -53,4 +53,4 @@ function validateConfig() {
 
 validateConfig();
 
-module.exports = config;
+export default config;

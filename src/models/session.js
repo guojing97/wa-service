@@ -3,14 +3,14 @@
  * Represents the state of a WhatsApp session
  */
 
-const SESSION_STATUS = {
+export const SESSION_STATUS = {
   DISCONNECTED: 'disconnected',
   CONNECTING: 'connecting',
   QR: 'qr',
   CONNECTED: 'connected',
 };
 
-class Session {
+export class Session {
   constructor() {
     this.status = SESSION_STATUS.DISCONNECTED;
     this.qr = null;
@@ -105,4 +105,4 @@ class Session {
   }
 }
 
-module.exports = { Session, SESSION_STATUS };
+export default { Session, SESSION_STATUS };

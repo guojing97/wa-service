@@ -1,8 +1,8 @@
-const config = require('./config/env');
-const logger = require('./config/logger');
-const createApp = require('./config/app');
-const whatsappService = require('./services/whatsappService');
-const telegramService = require('./services/telegramService');
+import config from './config/env.js';
+import logger from './config/logger.js';
+import createApp from './config/app.js';
+import whatsappService from './services/whatsappService.js';
+import telegramService from './services/telegramService.js';
 
 async function main() {
   try {

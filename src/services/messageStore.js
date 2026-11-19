@@ -1,5 +1,5 @@
-const NodeCache = require('node-cache');
-const logger = require('../config/logger');
+import NodeCache from 'node-cache';
+import logger from '../config/logger.js';
 
 /**
  * MessageStore Service
@@ -122,4 +122,4 @@ class MessageStore {
   }
 }
 
-module.exports = new MessageStore();
+export default new MessageStore();
